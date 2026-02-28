@@ -1,0 +1,36 @@
+# MACDS 系统配置文件
+# Multi-Agent Collaborative Development System
+
+system:
+  name: "MACDS"
+  version: "1.0.0"
+  description: "多智能体协同开发系统"
+
+orchestrator:
+  type: "hierarchical"
+  max_concurrent_tasks: 10
+  task_timeout: 3600
+  health_check_interval: 60
+
+communication:
+  protocol: "json"
+  message_queue: "redis"
+  max_retry: 3
+  timeout: 30
+
+memory:
+  working_memory_limit: 8000
+  session_memory_limit: 32000
+  compression_threshold: 0.8
+
+logging:
+  level: "INFO"
+  path: "logs/"
+  retention_days: 30
+
+security:
+  audit_enabled: true
+  sensitive_operations:
+    - "production_deploy"
+    - "database_migration"
+    - "secret_access"
