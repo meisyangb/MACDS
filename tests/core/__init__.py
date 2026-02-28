@@ -1,1 +1,0 @@
-"""MACDS Core Tests Package."""

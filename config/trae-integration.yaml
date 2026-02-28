@@ -1,0 +1,65 @@
+# MACDS Trae 集成配置
+# 多智能体协同开发系统 - Trae IDE 版本
+
+version: "1.0.0"
+mode: "trae-native"
+
+communication:
+  method: "file-based"
+  conversation_dir: "docs/collaboration/conversations"
+  task_dir: "docs/collaboration/tasks"
+  output_dir: "docs/collaboration/outputs"
+
+workflow:
+  trigger: "file-open"
+  auto_handover: true
+  
+  phases:
+    - name: "requirements"
+      agent: "PA-Agent"
+      input: "用户需求"
+      output: "docs/requirements/"
+      
+    - name: "architecture"
+      agent: "ARCH-Agent"
+      input: "docs/requirements/"
+      output: "docs/architecture/"
+      
+    - name: "database"
+      agent: "DB-Agent"
+      input: "docs/architecture/"
+      output: "migrations/"
+      
+    - name: "development"
+      agents: ["FE-Agent", "BE-Agent"]
+      parallel: true
+      input: "docs/architecture/"
+      output: "src/"
+      
+    - name: "review"
+      agent: "CR-Agent"
+      input: "src/"
+      output: "docs/reviews/"
+      
+    - name: "testing"
+      agent: "QA-Agent"
+      input: "src/"
+      output: "tests/, docs/testing/"
+      
+    - name: "deployment"
+      agent: "DEVOPS-Agent"
+      input: "src/"
+      output: "deploy/"
+
+agents:
+  roles_dir: "agents"
+  config_pattern: "*-agent.yaml"
+  
+handover:
+  checklist_file: "docs/collaboration/handover-checklist.md"
+  require_approval: false
+  
+logging:
+  enabled: true
+  log_dir: "docs/collaboration/logs"
+  format: "markdown"
